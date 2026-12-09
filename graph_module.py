@@ -10,20 +10,22 @@ def generate_nodes(graph):
         graph.add_node(n, weight=random.uniform(0.2, 1.0))
 
 def section_to_node(corpus: csv_models.Corpus, graph):
-    for section in corpus.sections:
-        graph.add_node(corpus.sections[section], weight=random.uniform(0.2, 1.0))
+    for section_id in corpus.sections:
+        graph.add_node(section_id, weight=random.uniform(0.2, 1.0))
 
 
 def generate_edges(graph):
+    #create a node for each section in the documentation
     for _ in range(15):
         a, b = random.sample(range(10), 2)
         graph.add_edge(a, b, pull=random.uniform(0.1, 1.0))
 
 
-def generate_graph():
+def generate_graph(corpus: csv_models.Corpus):
     graph = nx.Graph()
 
-    generate_nodes(graph)
+    #generate_nodes(graph)
+    section_to_node(corpus, graph)
     generate_edges(graph)
 
     return graph
